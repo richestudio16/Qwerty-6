@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonlit Tasks — LINE PLAY Tracker</title>
+<style>
+:root{--bg:#100d18;--panel:#1b1525;--panel2:#241b31;--line:#40304f;--pink:#e7a6c8;--lav:#c7a9ed;--text:#f5edf8;--muted:#b7a9c2;--red:#d987a9;--green:#a9d7c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30203d 0,transparent 42%),radial-gradient(ellipse at 90% 30%,#25182e 0,transparent 38%),var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{max-width:1180px;margin:auto;padding:34px 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand small{letter-spacing:4px;color:var(--pink);font:11px Arial,sans-serif;text-transform:uppercase}.brand h1{font-size:clamp(27px,5vw,43px);margin:7px 0 3px;letter-spacing:1px}.brand p{color:var(--muted);font:13px Arial,sans-serif;margin:0}
+button{border:1px solid #74547f;background:linear-gradient(135deg,#493052,#30233f);color:white;border-radius:12px;padding:11px 16px;cursor:pointer;font:600 13px Arial,sans-serif;transition:.2s}button:hover{filter:brightness(1.2);transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,#b86f9c,#76558e);border-color:#d49abd;color:#180f20}button.danger{background:#38202d;border-color:#744057;color:#f1bfd0}button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:0 22px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 24px}.stat,.activity,.form-panel{background:linear-gradient(145deg,rgba(37,27,49,.96),rgba(23,18,32,.97));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #0003}.stat{padding:17px}.stat label{display:block;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}.stat strong{display:block;font-size:26px;color:var(--pink);margin-top:8px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0}.toolbar h2{font-size:22px;margin:0}.toolbar span{color:var(--muted);font:12px Arial,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.activity{padding:19px;position:relative;overflow:hidden}.activity:before{content:"✦";position:absolute;right:18px;top:8px;color:#8c6b9c;font-size:42px;opacity:.22}.activity h3{font-size:22px;margin:0 40px 4px 0}.thai{color:var(--pink);font:13px Arial,sans-serif;margin-bottom:12px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pill{border:1px solid #594264;background:#2a2035;color:#d9c4e4;border-radius:99px;padding:5px 9px;font:11px Arial,sans-serif}.pill.late{color:#ffb6ce;border-color:#8d4d69}.details{color:#d0c3d8;font:13px/1.6 Arial,sans-serif;white-space:pre-wrap;margin:10px 0 14px}
+.rep{background:#130f1b;border:1px solid #392b45;padding:10px 12px;border-radius:12px;color:#eadcf0;font:13px Arial,sans-serif;margin:12px 0;overflow-wrap:anywhere}.emoji-run{font-size:17px;line-height:1.8;letter-spacing:1px;display:block;margin-top:4px;word-break:break-all}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.calc div{background:#17121f;border-radius:11px;padding:10px}.calc small{display:block;color:var(--muted);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px}.calc b{font-size:19px;color:#f1c3dc;display:block;margin-top:5px}
+.progress-head{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif;margin:12px 0 6px}.bar{height:8px;background:#100d17;border-radius:20px;overflow:hidden;border:1px solid #392a45}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9b6ab1,#ed9fc7);border-radius:20px}
+.card-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.card-actions button{padding:8px 11px;font-size:11px}
+.empty{grid-column:1/-1;text-align:center;padding:55px 15px;border:1px dashed #594264;border-radius:18px;color:var(--muted)}.empty strong{display:block;color:var(--pink);font-size:22px;margin-bottom:8px}
+.form-panel{padding:22px;margin:18px 0 25px;display:none}.form-panel.open{display:block}.form-panel h2{margin:0 0 5px}.hint{font:12px Arial,sans-serif;color:var(--muted);margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font:11px Arial,sans-serif;color:#d7c2df;letter-spacing:.7px;text-transform:uppercase}.field input,.field textarea{width:100%;background:#120e19;color:var(--text);border:1px solid #4b3859;border-radius:10px;padding:11px 12px;font:14px Arial,sans-serif;outline:none}.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 2px #e7a6c822}.field textarea{min-height:78px;resize:vertical}.field small{font:11px Arial,sans-serif;color:var(--muted)}
+.form-actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}
+footer{text-align:center;color:#8d7c98;font:11px Arial,sans-serif;padding:20px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><small>✦ A little archive of wishes ✦</small><h1>Moonlit Tasks</h1><p>LINE PLAY · Activity & Heart Tracker</p></div>
+ <button class="primary" id="newBtn">＋ Add Activity · เพิ่มกิจ</button>
+</header>
+<main>
+ <section class="stats">
+  <div class="stat"><label>Active Activities · กิจกรรมทั้งหมด</label><strong id="sActive">0</strong></div>
+  <div class="stat"><label>Total Required · ใจที่ต้องส่งทั้งหมด</label><strong id="sRequired">0</strong></div>
+  <div class="stat"><label>Hearts Sent · ส่งไปแล้ว</label><strong id="sSent">0</strong></div>
+  <div class="stat"><label>Hearts Remaining · ใจที่เหลือ</label><strong id="sLeft">0</strong></div>
+ </section>
+
+ <section class="form-panel" id="formPanel">
+  <h2 id="formTitle">Create an Activity · เพิ่มกิจกรรม</h2><p class="hint">Fill in the activity details. Your data is saved in this browser only.</p>
+  <form id="activityForm">
+   <div class="form-grid">
+    <div class="field"><label>Organizer Name · ชื่อผู้จัดกิจ</label><input id="organizer" placeholder="e.g. Moonlight Team"></div>
+    <div class="field full"><label>Activity Details · รายละเอียดกิจกรรม</label><textarea id="details" placeholder="Rules, notes, requirements..."></textarea></div>
+    <div class="field"><label>Deadline · วันสิ้นสุดกิจกรรม</label><input id="deadline" type="date" required></div>
+    <div class="field"><label>Late Rate (Hearts / Day) · ใจที่เพิ่มเมื่อเลยกำหนด (ต่อวัน)</label><input id="lateRate" type="number" min="0" value="30" placeholder="30"><small>Added once per calendar day after the deadline.</small></div>
+    <div class="field"><label>Representative Name · ชื่อตัวแทน (ตท.)</label><input id="repName" placeholder="e.g. rch"></div>
+    <div class="field"><label>Representative Emoji · อิโมจิตัวแทน</label><input id="repEmoji" placeholder="🚙"></div>
+    <div class="field"><label>Emoji Quantity · จำนวนอิโมจิ</label><input id="repCount" type="number" min="0" value="15"></div>
+    <div class="field"><label>Hearts per Activity Emoji · จำนวนใจต่ออิโมจิ</label><input id="heartEach" type="number" min="0" value="30"></div>
+    <div class="field"><label>Activity Emojis · อิโมจิของกิจกรรม</label><input id="activityEmojis" placeholder="🚙🍒" required><small>Each emoji counts once. Example: 🚙🍒 = 2 emojis.</small></div>
+    <div class="field"><label>Hearts Already Sent · จำนวนใจที่ส่งไปแล้ว</label><input id="sent" type="number" min="0" value="0"></div>
+   </div>
+   <div class="form-actions"><button class="primary" type="submit">Save Activity · บันทึกกิจกรรม</button><button class="ghost" type="button" id="cancelBtn">Cancel</button></div>
+  </form>
+ </section>
+
+ <div class="toolbar"><div><h2>✧ Your Activities · รายการกิจกรรม</h2><span>Keep every little task under the moonlight.</span></div><span id="countLabel">0 entries</span></div>
+ <section class="cards" id="cards"></section>
+</main>
+<footer>MOONLIT TASKS · LOCAL BROWSER STORAGE · MADE FOR YOUR LITTLE WORLD ♡</footer>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='moonlit-lineplay-activities-v1';
+let activities=JSON.parse(localStorage.getItem(STORE)||'[]'), editing=null;
+const num=n=>Math.max(0,Number(n)||0);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function emojiList(str){return [...(str||'')].filter(c=>!/\s/.test(c));}
+function daysLate(deadline){if(!deadline)return 0;const today=new Date();today.setHours(0,0,0,0);const due=new Date(deadline+'T00:00:00');return Math.max(0,Math.floor((today-due)/86400000));}
+function totals(a){const base=emojiList(a.activityEmojis).length*num(a.heartEach);const late=daysLate(a.deadline)*num(a.lateRate);const required=base+late;const sent=num(a.sent);return {base,late,required,sent,left:Math.max(0,required-sent)};}
+function save(){localStorage.setItem(STORE,JSON.stringify(activities));render();}
+function repLine(a){const count=Math.min(300,num(a.repCount));return `${a.repName||'—'} ${a.repEmoji||''} × ${fmt(a.repCount)}<span class="emoji-run">${(a.repEmoji||'').repeat(count)}</span>`;}
+function render(){
+ $('sActive').textContent=activities.length;
+ const all=activities.map(totals);
+ $('sRequired').textContent=fmt(all.reduce((s,t)=>s+t.required,0));
+ $('sSent').textContent=fmt(all.reduce((s,t)=>s+t.sent,0));
+ $('sLeft').textContent=fmt(all.reduce((s,t)=>s+t.left,0));
+ $('countLabel').textContent=`${activities.length} ${activities.length===1?'entry':'entries'}`;
+ const cards=$('cards');
+ if(!activities.length){cards.innerHTML='<div class="empty"><strong>☾ No activities yet</strong>Your activity list is waiting to be written.<br>Click “Add Activity” to begin.</div>';return;}
+ cards.innerHTML=activities.map((a,i)=>{
+  const t=totals(a),pct=t.required?Math.min(100,t.sent/t.required*100):100,lateDays=daysLate(a.deadline);
+  const emojis=emojiList(a.activityEmojis);
+  return `<article class="activity">
+   <h3>Activity ${i+1}</h3>
+   <div class="meta"><span class="pill">Organizer · ผู้จัดกิจ: ${esc(a.organizer||'—')}</span><span class="pill">Deadline · กำหนดส่ง: ${esc(a.deadline||'—')}</span>${lateDays?`<span class="pill late">Late · เลยกำหนด ${lateDays} วัน${lateDays===1?'':'s'}</span>`:''}</div>
+   <div class="details">${esc(a.details||'No extra details.')}</div>
+   <div class="rep">REPRESENTATIVE · ตัวแทน (ตท.)<br>${repLine(a)}</div>
+   <div class="meta"><span class="pill">${fmt(a.heartEach)} hearts / emoji · ใจต่ออิโมจิ</span><span class="pill">${emojis.map(esc).join(' ')} · ${emojis.length} emoji</span><span class="pill">Late · เพิ่ม ${fmt(a.lateRate)} ใจ/วัน</span></div>
+   <div class="calc"><div><small>Base Hearts · ใจพื้นฐาน</small><b>${fmt(t.base)}</b></div><div><small>Late Hearts · ใจเพิ่มจาก Late</small><b>${fmt(t.late)}</b></div><div><small>Total Required · ใจที่ต้องส่ง</small><b>${fmt(t.required)}</b></div></div>
+   <div class="progress-head"><span>HEARTS SENT · ส่งแล้ว ${fmt(t.sent)} ใจ</span><span>${Math.round(pct)}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+   <div class="calc"><div><small>Sent · ส่งแล้ว</small><b>${fmt(t.sent)}</b></div><div><small>Remaining · คงเหลือ</small><b>${fmt(t.left)}</b></div><div><small>Emoji Total · จำนวนอิโมจิ</small><b>${fmt(emojis.length)}</b></div></div>
+   <div class="card-actions"><button onclick="quickSent(${i})">＋ Update Sent · อัปเดตยอดส่ง</button><button class="ghost" onclick="editActivity(${i})">Edit · แก้ไข</button><button class="danger" onclick="deleteActivity(${i})">Delete · ลบ</button></div>
+  </article>`;
+ }).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openForm(a=null){editing=a?activities.indexOf(a):null;$('activityForm').reset();$('formTitle').textContent=a?'Edit Activity · แก้ไขกิจกรรม':'Create an Activity · เพิ่มกิจกรรม';
+ if(a)Object.keys(a).forEach(k=>{if($(k))$(k).value=a[k]});
+ $('formPanel').classList.add('open');$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+function closeForm(){$('formPanel').classList.remove('open');editing=null;}
+$('newBtn').onclick=()=>openForm();$('cancelBtn').onclick=closeForm;
+$('activityForm').onsubmit=e=>{e.preventDefault();const a={};['organizer','details','deadline','lateRate','repName','repEmoji','repCount','heartEach','activityEmojis','sent'].forEach(k=>a[k]=$(k).value);['lateRate','repCount','heartEach','sent'].forEach(k=>a[k]=num(a[k]));if(editing===null)activities.unshift(a);else activities[editing]=a;save();closeForm();};
+window.editActivity=i=>openForm(activities[i]);
+window.deleteActivity=i=>{if(confirm('Delete this activity?')){activities.splice(i,1);save();}};
+window.quickSent=i=>{const current=num(activities[i].sent);const v=prompt('Enter the new total number of hearts sent:',current);if(v!==null&&v.trim()!==''&&!Number.isNaN(Number(v))){activities[i].sent=num(v);save();}};
+render();
+</script>
+</body>
+  </html>
